@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SportZone — Book Your Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #00e676;
+  --green-dark: #00c853;
+  --green-glow: rgba(0,230,118,0.18);
+  --bg: #080c08;
+  --bg2: #0d110d;
+  --bg3: #121812;
+  --bg4: #171f17;
+  --card: #111711;
+  --border: rgba(0,230,118,0.12);
+  --border-bright: rgba(0,230,118,0.35);
+  --text: #e8f0e8;
+  --text-muted: #5a7a5a;
+  --text-dim: #8aaa8a;
+  --white: #ffffff;
+  --red: #ff4444;
+  --yellow: #ffcc00;
+  --blue: #00b4ff;
+  --orange: #ff6d00;
+  --radius: 6px;
+  --transition: 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--green);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+  background:rgba(8,12,8,0.9);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--green);cursor:pointer;}
+.nav-logo span{color:var(--white);}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{
+  padding:8px 18px;font-size:13px;font-weight:500;letter-spacing:0.5px;
+  color:var(--text-dim);background:none;border:none;cursor:pointer;
+  border-radius:var(--radius);transition:all 0.2s;
+}
+.nav-tab:hover{color:var(--green);background:var(--green-glow);}
+.nav-tab.active{color:var(--green);background:var(--green-glow);border:1px solid var(--border-bright);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-bookings-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--green-glow);border:1px solid var(--border-bright);
+  color:var(--green);padding:8px 18px;font-size:13px;font-weight:600;
+  border-radius:var(--radius);cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif;
+}
+.nav-bookings-btn:hover{background:rgba(0,230,118,0.25);}
+.booking-count{
+  background:var(--green);color:var(--bg);
+  width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:64px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:calc(100vh - 64px);
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 65% 40%, rgba(0,230,118,0.07) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 20% 70%, rgba(0,180,255,0.04) 0%, transparent 60%),
+             linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+}
+.field-lines{
+  position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;opacity:0.06;
+}
+.field-lines svg{width:100%;height:100%;}
+.hero-content{position:relative;z-index:2;padding:80px 60px;max-width:700px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-glow);border:1px solid var(--border-bright);
+  color:var(--green);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 16px;border-radius:100px;margin-bottom:28px;
+}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,9vw,110px);line-height:0.92;
+  color:var(--white);margin-bottom:20px;letter-spacing:2px;
+}
+.hero-title span{
+  color:transparent;
+  -webkit-text-stroke:2px var(--green);
+}
+.hero-sub{font-size:17px;color:var(--text-dim);line-height:1.7;margin-bottom:36px;max-width:500px;font-weight:300;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+.btn-green{
+  background:var(--green);color:var(--bg);
+  padding:14px 36px;font-size:14px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+  border:none;border-radius:var(--radius);cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,230,118,0.3);}
+.btn-ghost{
+  background:transparent;border:1px solid var(--border-bright);color:var(--green);
+  padding:14px 36px;font-size:14px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;
+  border-radius:var(--radius);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;
+}
+.btn-ghost:hover{background:var(--green-glow);}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;}
+.h-stat{}
+.h-stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--green);letter-spacing:1px;line-height:1;}
+.h-stat-label{font-size:12px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.hero-cards{
+  position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:14px;
+  animation:floatCards 6s ease-in-out infinite;
+}
+.mini-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:16px 20px;width:240px;
+  display:flex;align-items:center;gap:14px;
+  backdrop-filter:blur(10px);
+}
+.mini-card:nth-child(2){transform:translateX(20px);}
+.mini-card:nth-child(3){transform:translateX(-10px);}
+.mini-icon{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.mini-icon.green{background:rgba(0,230,118,0.15);}
+.mini-icon.blue{background:rgba(0,180,255,0.15);}
+.mini-icon.orange{background:rgba(255,109,0,0.15);}
+.mini-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px;}
+.mini-avail{font-size:11px;color:var(--green);}
+.mini-avail.busy{color:var(--red);}
+
+/* ── FACILITY CARDS ── */
+.facilities-page{background:var(--bg2);}
+.page-header{
+  padding:50px 60px 0;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:24px;
+}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;color:var(--white);}
+.page-title span{color:var(--green);}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-btn{
+  padding:8px 18px;font-size:13px;font-weight:500;
+  background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);
+  border-radius:100px;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--green-glow);border-color:var(--border-bright);color:var(--green);}
+.facilities-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:20px;padding:40px 60px;
+}
+.facility-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  transition:all var(--transition);position:relative;
+}
+.facility-card:hover{border-color:var(--border-bright);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px var(--border-bright);}
+.fc-thumb{
+  height:180px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  font-size:70px;overflow:hidden;
+}
+.fc-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, var(--card) 0%, transparent 60%);
+}
+.fc-sport-tag{
+  position:absolute;top:14px;left:14px;z-index:2;
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 12px;border-radius:100px;
+}
+.tag-turf{background:rgba(0,230,118,0.2);color:var(--green);border:1px solid rgba(0,230,118,0.3);}
+.tag-court{background:rgba(0,180,255,0.2);color:var(--blue);border:1px solid rgba(0,180,255,0.3);}
+.tag-academy{background:rgba(255,109,0,0.2);color:var(--orange);border:1px solid rgba(255,109,0,0.3);}
+.tag-pool{background:rgba(255,204,0,0.2);color:var(--yellow);border:1px solid rgba(255,204,0,0.3);}
+.fc-avail-dot{
+  position:absolute;top:14px;right:14px;z-index:2;
+  display:flex;align-items:center;gap:5px;
+  background:rgba(8,12,8,0.8);border-radius:100px;
+  padding:5px 10px;font-size:11px;font-weight:600;
+}
+.dot{width:7px;height:7px;border-radius:50%;}
+.dot.green{background:var(--green);box-shadow:0 0 6px var(--green);}
+.dot.red{background:var(--red);}
+.dot.yellow{background:var(--yellow);}
+.fc-body{padding:20px;}
+.fc-name{font-size:17px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.fc-meta{font-size:13px;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.fc-features{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.fc-feat{
+  font-size:11px;padding:4px 10px;border-radius:4px;
+  background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);
+}
+.fc-footer{display:flex;align-items:center;justify-content:space-between;}
+.fc-price{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--green);letter-spacing:1px;}
+.fc-price span{font-family:'Outfit',sans-serif;font-size:12px;color:var(--text-muted);font-weight:400;}
+.fc-book-btn{
+  background:var(--green);color:var(--bg);
+  padding:9px 20px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;
+  border:none;border-radius:var(--radius);cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all 0.2s;
+}
+.fc-book-btn:hover{background:var(--green-dark);transform:translateY(-1px);}
+.fc-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--yellow);}
+
+/* ── BOOKING PAGE ── */
+.booking-page{background:var(--bg);}
+.booking-layout{display:grid;grid-template-columns:1fr 380px;gap:0;min-height:calc(100vh - 64px);}
+.booking-main{padding:40px 50px;border-right:1px solid var(--border);}
+.booking-sidebar{padding:40px 32px;background:var(--bg2);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+
+.booking-facility-info{
+  display:flex;align-items:center;gap:20px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:20px;margin-bottom:32px;
+}
+.bfi-thumb{
+  width:80px;height:80px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  background:var(--bg4);flex-shrink:0;
+}
+.bfi-name{font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.bfi-meta{font-size:13px;color:var(--text-muted);}
+.bfi-price{margin-left:auto;text-align:right;}
+.bfi-price-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--green);letter-spacing:1px;}
+.bfi-price-lbl{font-size:11px;color:var(--text-muted);}
+
+.section-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* Date Picker */
+.date-picker-row{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+.date-btn{
+  flex:1;min-width:80px;padding:12px 8px;text-align:center;
+  background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;
+  transition:all 0.2s;
+}
+.date-btn:hover{border-color:var(--border-bright);}
+.date-btn.selected{background:var(--green-glow);border-color:var(--green);color:var(--green);}
+.date-btn.disabled{opacity:0.35;cursor:not-allowed;}
+.date-day{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.date-num{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--white);line-height:1;}
+.date-btn.selected .date-day,.date-btn.selected .date-num{color:var(--green);}
+
+/* Slots */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:32px;}
+.slot-btn{
+  padding:10px 8px;text-align:center;border-radius:8px;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg3);transition:all 0.2s;
+}
+.slot-time{font-size:13px;font-weight:600;color:var(--white);}
+.slot-status{font-size:10px;margin-top:3px;}
+.slot-btn.available .slot-status{color:var(--green);}
+.slot-btn.booked{opacity:0.4;cursor:not-allowed;border-style:dashed;}
+.slot-btn.booked .slot-time{color:var(--text-muted);}
+.slot-btn.booked .slot-status{color:var(--red);}
+.slot-btn.selected{background:var(--green-glow);border-color:var(--green);}
+.slot-btn.selected .slot-time{color:var(--green);}
+.slot-btn.available:hover{border-color:var(--border-bright);}
+
+/* Duration */
+.duration-row{display:flex;gap:10px;margin-bottom:32px;}
+.dur-btn{
+  flex:1;padding:11px;text-align:center;border-radius:8px;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg3);font-size:13px;font-weight:600;
+  color:var(--text-dim);transition:all 0.2s;
+}
+.dur-btn:hover{border-color:var(--border-bright);color:var(--white);}
+.dur-btn.selected{background:var(--green-glow);border-color:var(--green);color:var(--green);}
+
+/* Add-ons */
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:32px;}
+.addon-card{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:12px;cursor:pointer;transition:all 0.2s;
+}
+.addon-card:hover{border-color:var(--border-bright);}
+.addon-card.selected{background:var(--green-glow);border-color:var(--green);}
+.addon-icon{font-size:24px;flex-shrink:0;}
+.addon-name{font-size:13px;font-weight:600;color:var(--white);}
+.addon-price{font-size:11px;color:var(--green);}
+.addon-check{
+  width:20px;height:20px;border-radius:4px;border:1px solid var(--border);
+  margin-left:auto;display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0;transition:all 0.2s;
+}
+.addon-card.selected .addon-check{background:var(--green);border-color:var(--green);color:var(--bg);}
+
+/* Player Info */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text-muted);text-transform:uppercase;}
+.form-input{
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);padding:12px 14px;font-family:'Outfit',sans-serif;font-size:14px;
+  border-radius:var(--radius);outline:none;transition:border 0.2s;
+  appearance:none;
+}
+.form-input:focus{border-color:var(--green);}
+.form-input::placeholder{color:var(--text-muted);}
+
+/* Sidebar Summary */
+.summary-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px;}
+.summary-title{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.summary-row:last-child{border-bottom:none;}
+.summary-key{color:var(--text-dim);}
+.summary-val{color:var(--white);font-weight:600;}
+.summary-total{
+  background:var(--green-glow);border:1px solid var(--border-bright);
+  border-radius:10px;padding:16px;margin-bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.summary-total-label{font-size:14px;color:var(--text-dim);}
+.summary-total-price{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--green);letter-spacing:1px;}
+.confirm-btn{
+  width:100%;background:var(--green);color:var(--bg);
+  padding:16px;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  border:none;border-radius:var(--radius);cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all 0.3s;
+}
+.confirm-btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,230,118,0.35);}
+.confirm-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.payment-icons{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pay-icon{
+  background:var(--bg4);border:1px solid var(--border);border-radius:4px;
+  padding:5px 10px;font-size:11px;font-weight:600;color:var(--text-dim);
+}
+.secure-note{text-align:center;font-size:11px;color:var(--text-muted);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px;}
+
+/* ── BOOKINGS PAGE ── */
+.bookings-page{padding:50px 60px;}
+.bookings-header{margin-bottom:40px;}
+.bookings-tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:8px;width:fit-content;margin-bottom:30px;}
+.b-tab{padding:9px 22px;font-size:13px;font-weight:600;color:var(--text-muted);border-radius:6px;cursor:pointer;transition:all 0.2s;}
+.b-tab.active{background:var(--green-glow);color:var(--green);border:1px solid var(--border-bright);}
+.bookings-list{display:flex;flex-direction:column;gap:14px;}
+.booking-item{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:22px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  transition:all 0.2s;
+}
+.booking-item:hover{border-color:var(--border-bright);}
+.bi-sport-icon{font-size:36px;width:56px;height:56px;background:var(--bg4);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bi-body{flex:1;min-width:200px;}
+.bi-name{font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.bi-meta{font-size:13px;color:var(--text-muted);display:flex;gap:14px;flex-wrap:wrap;}
+.bi-meta span{display:flex;align-items:center;gap:5px;}
+.bi-status{
+  padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;
+  letter-spacing:0.5px;text-transform:uppercase;flex-shrink:0;
+}
+.bi-status.confirmed{background:rgba(0,230,118,0.15);color:var(--green);border:1px solid rgba(0,230,118,0.3);}
+.bi-status.pending{background:rgba(255,204,0,0.15);color:var(--yellow);border:1px solid rgba(255,204,0,0.3);}
+.bi-status.cancelled{background:rgba(255,68,68,0.15);color:var(--red);border:1px solid rgba(255,68,68,0.3);}
+.bi-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);letter-spacing:1px;flex-shrink:0;}
+.bi-actions{display:flex;gap:8px;flex-shrink:0;}
+.bi-btn{
+  padding:8px 16px;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all 0.2s;border:1px solid;
+}
+.bi-btn.cancel{color:var(--red);border-color:rgba(255,68,68,0.3);background:transparent;}
+.bi-btn.cancel:hover{background:rgba(255,68,68,0.1);}
+.bi-btn.view{color:var(--text-dim);border-color:var(--border);background:transparent;}
+.bi-btn.view:hover{color:var(--white);border-color:var(--border-bright);}
+
+/* ── ACADEMY PAGE ── */
+.academy-page{background:var(--bg2);padding-bottom:60px;}
+.academy-hero{
+  background:linear-gradient(135deg, #0a1a0a 0%, #0d150d 100%);
+  padding:60px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:60px;flex-wrap:wrap;
+}
+.ach-content{flex:1;min-width:300px;}
+.ach-title{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;color:var(--white);margin-bottom:12px;}
+.ach-title span{color:var(--green);}
+.ach-sub{font-size:16px;color:var(--text-dim);line-height:1.6;margin-bottom:28px;}
+.ach-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.ach-stat-num{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--green);letter-spacing:1px;}
+.ach-stat-lbl{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:40px 60px;}
+.program-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  transition:all var(--transition);cursor:pointer;
+}
+.program-card:hover{border-color:var(--border-bright);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+.prog-header{padding:24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+.prog-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.prog-name{font-size:17px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.prog-sport{font-size:12px;color:var(--text-muted);}
+.prog-body{padding:20px;}
+.prog-schedule{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.prog-sch-item{background:var(--bg3);border-radius:6px;padding:10px;}
+.prog-sch-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.prog-sch-val{font-size:13px;font-weight:600;color:var(--white);}
+.prog-coach{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px;background:var(--bg3);border-radius:8px;}
+.prog-coach-avatar{width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);}
+.prog-coach-name{font-size:13px;font-weight:600;color:var(--white);}
+.prog-coach-role{font-size:11px;color:var(--text-muted);}
+.prog-footer{display:flex;justify-content:space-between;align-items:center;}
+.prog-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);letter-spacing:1px;}
+.prog-price span{font-family:'Outfit',sans-serif;font-size:12px;color:var(--text-muted);}
+.prog-slots{font-size:12px;color:var(--text-muted);}
+.prog-slots b{color:var(--yellow);}
+
+/* ── SUCCESS MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(8px);z-index:2000;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all;}
+.success-modal{
+  background:var(--bg2);border:1px solid var(--border-bright);border-radius:16px;
+  padding:50px 40px;max-width:440px;width:100%;text-align:center;
+  transform:scale(0.9);transition:transform 0.3s;
+}
+.modal-overlay.active .success-modal{transform:scale(1);}
+.success-icon{font-size:64px;margin-bottom:20px;animation:bounceIn 0.5s 0.2s both;}
+.success-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--green);margin-bottom:10px;}
+.success-sub{font-size:15px;color:var(--text-dim);line-height:1.6;margin-bottom:28px;}
+.booking-ref{
+  background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:14px 20px;margin-bottom:28px;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--white);
+}
+.booking-ref span{font-family:'Outfit',sans-serif;font-size:12px;color:var(--text-muted);display:block;letter-spacing:1px;margin-bottom:4px;}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+@keyframes floatCards{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 12px));}}
+@keyframes bounceIn{from{transform:scale(0);}60%{transform:scale(1.2);}to{transform:scale(1);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeIn 0.4s both;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero-cards{display:none;}
+  .booking-layout{grid-template-columns:1fr;}
+  .booking-sidebar{position:static;height:auto;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-tabs{display:none;}
+  .facilities-grid,.programs-grid{padding:20px;}
+  .page-header{padding:30px 20px;}
+  .booking-main{padding:24px 20px;}
+  .bookings-page{padding:30px 20px;}
+  .academy-hero{padding:40px 20px;}
+  .hero-content{padding:50px 24px;}
+  .hero-title{font-size:clamp(50px,14vw,90px);}
+  .form-grid,.addons-grid{grid-template-columns:1fr;}
+  .form-group.full{grid-column:auto;}
+  .ach-title{font-size:40px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Booking Confirmed!</div>
+    <p class="success-sub">Your slot has been reserved. Check your bookings for details.</p>
+    <div class="booking-ref"><span>Booking Reference</span><span id="bookingRef">SZ-20250001</span></div>
+    <button class="btn-green" onclick="closeSuccess()" style="width:100%;justify-content:center;">View My Bookings</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Sport<span>Zone</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('facilities')">Facilities</button>
+    <button class="nav-tab" onclick="showPage('academy')">Academy</button>
+    <button class="nav-tab" onclick="showPage('myBookings')">My Bookings</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-bookings-btn" onclick="showPage('myBookings')">
+      🗓 My Bookings <div class="booking-count" id="bookingCount">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="field-lines">
+      <svg viewBox="0 0 600 600" fill="none">
+        <circle cx="300" cy="300" r="280" stroke="#00e676" stroke-width="1"/>
+        <circle cx="300" cy="300" r="180" stroke="#00e676" stroke-width="1"/>
+        <circle cx="300" cy="300" r="80" stroke="#00e676" stroke-width="1"/>
+        <line x1="20" y1="300" x2="580" y2="300" stroke="#00e676" stroke-width="1"/>
+        <line x1="300" y1="20" x2="300" y2="580" stroke="#00e676" stroke-width="1"/>
+        <rect x="160" y="220" width="280" height="160" stroke="#00e676" stroke-width="1"/>
+        <rect x="220" y="250" width="160" height="100" stroke="#00e676" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🟢 Live Slots Available Now</div>
+      <h1 class="hero-title">BOOK YOUR<br/><span>GAME</span><br/>PLAY NOW</h1>
+      <p class="hero-sub">Premium turfs, courts, and academies at your fingertips. Reserve in under 60 seconds, play within the hour.</p>
+      <div class="hero-actions">
+        <button class="btn-green" onclick="showPage('facilities')">⚡ Book a Slot</button>
+        <button class="btn-ghost" onclick="showPage('academy')">🎓 Explore Academy</button>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="h-stat-num">24+</div><div class="h-stat-label">Facilities</div></div>
+        <div class="h-stat"><div class="h-stat-num">6AM</div><div class="h-stat-label">Opens Daily</div></div>
+        <div class="h-stat"><div class="h-stat-num">11PM</div><div class="h-stat-label">Closes Daily</div></div>
+        <div class="h-stat"><div class="h-stat-num">4.9★</div><div class="h-stat-label">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="mini-card">
+        <div class="mini-icon green">⚽</div>
+        <div>
+          <div class="mini-name">Turf A — Football</div>
+          <div class="mini-avail">● 3 slots open today</div>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon blue">🏸</div>
+        <div>
+          <div class="mini-name">Badminton Court 2</div>
+          <div class="mini-avail busy">● Booked until 5 PM</div>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon orange">🏊</div>
+        <div>
+          <div class="mini-name">Swimming Pool</div>
+          <div class="mini-avail">● Morning slots free</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Book Strip -->
+  <div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:30px 60px;">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Quick Book By Sport</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button onclick="quickFilter('turf')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">⚽ Football Turf</button>
+        <button onclick="quickFilter('court')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">🏸 Courts</button>
+        <button onclick="quickFilter('academy')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">🎓 Academy</button>
+        <button onclick="quickFilter('pool')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">🏊 Swimming</button>
+        <button onclick="quickFilter('cricket')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">🏏 Cricket Net</button>
+        <button onclick="quickFilter('gym')" style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">💪 Gym</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FACILITIES PAGE ═══════════ -->
+<div class="page" id="page-facilities">
+  <div class="facilities-page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Our <span>Facilities</span></div>
+        <div style="font-size:14px;color:var(--text-muted);margin-top:4px;">24 facilities · Coimbatore, Tamil Nadu</div>
+      </div>
+      <div class="filter-bar" id="facilityFilters">
+        <button class="filter-btn active" onclick="filterFacilities('all',this)">All</button>
+        <button class="filter-btn" onclick="filterFacilities('turf',this)">⚽ Turf</button>
+        <button class="filter-btn" onclick="filterFacilities('court',this)">🏸 Courts</button>
+        <button class="filter-btn" onclick="filterFacilities('academy',this)">🎓 Academy</button>
+        <button class="filter-btn" onclick="filterFacilities('pool',this)">🏊 Pool</button>
+        <button class="filter-btn" onclick="filterFacilities('cricket',this)">🏏 Cricket</button>
+        <button class="filter-btn" onclick="filterFacilities('gym',this)">💪 Gym</button>
+      </div>
+    </div>
+    <div class="facilities-grid" id="facilitiesGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ BOOKING PAGE ═══════════ -->
+<div class="page" id="page-booking">
+  <div class="booking-layout">
+    <div class="booking-main">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px;">
+        <button onclick="showPage('facilities')" style="background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">←</button>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--white);">BOOK YOUR SLOT</div>
+      </div>
+
+      <!-- Facility Info -->
+      <div class="booking-facility-info" id="bkFacilityInfo"></div>
+
+      <!-- Date -->
+      <div class="section-label">Select Date</div>
+      <div class="date-picker-row" id="datePicker"></div>
+
+      <!-- Time Slots -->
+      <div class="section-label">Choose Time Slot</div>
+      <div class="slots-grid" id="slotsGrid"></div>
+
+      <!-- Duration -->
+      <div class="section-label">Duration</div>
+      <div class="duration-row" id="durationRow">
+        <button class="dur-btn selected" data-dur="1" onclick="selectDuration(this)">1 Hour</button>
+        <button class="dur-btn" data-dur="1.5" onclick="selectDuration(this)">1.5 Hours</button>
+        <button class="dur-btn" data-dur="2" onclick="selectDuration(this)">2 Hours</button>
+        <button class="dur-btn" data-dur="3" onclick="selectDuration(this)">3 Hours</button>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="section-label">Add-ons (Optional)</div>
+      <div class="addons-grid" id="addonsGrid"></div>
+
+      <!-- Player Info -->
+      <div class="section-label">Your Details</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="inp-name" type="text" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input class="form-input" id="inp-phone" type="tel" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="inp-email" type="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Number of Players</label>
+          <select class="form-input" id="inp-players">
+            <option>1 Player</option><option>2 Players</option><option>3 Players</option>
+            <option>4 Players</option><option>5 Players</option><option>6+ Players</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Special Requests</label>
+          <input class="form-input" id="inp-notes" type="text" placeholder="Any specific requirements..."/>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="booking-sidebar">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--white);margin-bottom:24px;">ORDER SUMMARY</div>
+      <div class="summary-card">
+        <div class="summary-title">Booking Details</div>
+        <div class="summary-row"><span class="summary-key">Facility</span><span class="summary-val" id="sum-facility">—</span></div>
+        <div class="summary-row"><span class="summary-key">Date</span><span class="summary-val" id="sum-date">—</span></div>
+        <div class="summary-row"><span class="summary-key">Time</span><span class="summary-val" id="sum-time">—</span></div>
+        <div class="summary-row"><span class="summary-key">Duration</span><span class="summary-val" id="sum-duration">1 hour</span></div>
+        <div class="summary-row"><span class="summary-key">Add-ons</span><span class="summary-val" id="sum-addons">None</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-title">Price Breakdown</div>
+        <div class="summary-row"><span class="summary-key">Slot Rate</span><span class="summary-val" id="sum-base">₹0</span></div>
+        <div class="summary-row"><span class="summary-key">Add-ons</span><span class="summary-val" id="sum-addon-price">₹0</span></div>
+        <div class="summary-row"><span class="summary-key">GST (18%)</span><span class="summary-val" id="sum-gst">₹0</span></div>
+      </div>
+      <div class="summary-total">
+        <div class="summary-total-label">Total Amount</div>
+        <div class="summary-total-price" id="sum-total">₹0</div>
+      </div>
+      <button class="confirm-btn" id="confirmBtn" onclick="confirmBooking()">Confirm & Pay</button>
+      <div class="payment-icons">
+        <span class="pay-icon">UPI</span>
+        <span class="pay-icon">Card</span>
+        <span class="pay-icon">Net Banking</span>
+        <span class="pay-icon">Wallet</span>
+      </div>
+      <div class="secure-note">🔒 100% Secure Payment</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ACADEMY PAGE ═══════════ -->
+<div class="page" id="page-academy">
+  <div class="academy-page">
+    <div class="academy-hero">
+      <div class="ach-content">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px;font-weight:600;">🎓 SportZone Academy</div>
+        <div class="ach-title">TRAIN WITH THE<br/><span>BEST COACHES</span></div>
+        <p class="ach-sub">Professional coaching programs for beginners to advanced athletes. Structured batches, certified coaches, and world-class facilities.</p>
+        <div class="ach-stats">
+          <div><div class="ach-stat-num">18+</div><div class="ach-stat-lbl">Programs</div></div>
+          <div><div class="ach-stat-num">30+</div><div class="ach-stat-lbl">Coaches</div></div>
+          <div><div class="ach-stat-num">500+</div><div class="ach-stat-lbl">Active Students</div></div>
+          <div><div class="ach-stat-num">8</div><div class="ach-stat-lbl">Sports</div></div>
+        </div>
+      </div>
+      <div style="flex-shrink:0;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:var(--bg3);border:1px solid var(--border-bright);border-radius:10px;padding:20px 28px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Next Batch Starts</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);letter-spacing:2px;">1 JULY 2025</div>
+        </div>
+        <button class="btn-green" onclick="document.querySelector('.programs-grid').scrollIntoView({behavior:'smooth'})" style="justify-content:center;">View All Programs</button>
+      </div>
+    </div>
+    <div class="programs-grid" id="programsGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ MY BOOKINGS PAGE ═══════════ -->
+<div class="page" id="page-myBookings">
+  <div class="bookings-page">
+    <div class="bookings-header">
+      <div class="page-title">MY <span style="color:var(--green);">BOOKINGS</span></div>
+      <div style="font-size:14px;color:var(--text-muted);margin-top:4px;">Manage your reservations</div>
+    </div>
+    <div class="bookings-tabs">
+      <button class="b-tab active" onclick="filterBookings('all',this)">All</button>
+      <button class="b-tab" onclick="filterBookings('confirmed',this)">Confirmed</button>
+      <button class="b-tab" onclick="filterBookings('pending',this)">Pending</button>
+      <button class="b-tab" onclick="filterBookings('cancelled',this)">Cancelled</button>
+    </div>
+    <div class="bookings-list" id="bookingsList"></div>
+  </div>
+</div>
+
+<script>
+// ══════════ DATA ══════════
+const facilities = [
+  {id:1,name:"Premier Football Turf A",type:"turf",sport:"Football",emoji:"⚽",desc:"FIFA-grade artificial grass · Floodlit · Scoreboard",price:1200,per:"hour",rating:4.9,reviews:128,capacity:"10v10",features:["Floodlights","Scoreboard","Changing Room","Parking"],available:true,color:"#001a08"},
+  {id:2,name:"Mini Football Turf B",type:"turf",sport:"Football",emoji:"⚽",desc:"7-a-side turf · Perfect for small teams",price:800,per:"hour",rating:4.7,reviews:89,capacity:"7v7",features:["Floodlights","Changing Room","Canteen"],available:true,color:"#001a08"},
+  {id:3,name:"Badminton Court 1 & 2",type:"court",sport:"Badminton",emoji:"🏸",desc:"Wooden sprung floor · Synthetic shuttle provided",price:300,per:"hour",rating:4.8,reviews:210,capacity:"Singles/Doubles",features:["AC","Shuttle Included","Locker Room","Water"],available:true,color:"#001520"},
+  {id:4,name:"Basketball Court",type:"court",sport:"Basketball",emoji:"🏀",desc:"Full-size NBA spec court · LED lighting",price:600,per:"hour",rating:4.6,reviews:67,capacity:"5v5",features:["Floodlights","Sound System","Seating"],available:false,color:"#1a0800"},
+  {id:5,name:"Tennis Court A",type:"court",sport:"Tennis",emoji:"🎾",desc:"Clay surface · Ball machine available",price:500,per:"hour",rating:4.8,reviews:94,capacity:"Singles/Doubles",features:["Ball Machine","Locker","Coaching Available"],available:true,color:"#1a1000"},
+  {id:6,name:"Volleyball Court",type:"court",sport:"Volleyball",emoji:"🏐",desc:"Sand court · Beach volleyball setup",price:400,per:"hour",rating:4.5,reviews:43,capacity:"6v6",features:["Outdoor","Sand Court","Night Lights"],available:true,color:"#1a0a00"},
+  {id:7,name:"Olympic Swimming Pool",type:"pool",sport:"Swimming",emoji:"🏊",desc:"25m pool · 6 lanes · Heated water",price:200,per:"session",rating:4.9,reviews:312,capacity:"6 Lanes",features:["Heated","Locker","Showers","Lifeguard"],available:true,color:"#001520"},
+  {id:8,name:"Cricket Practice Nets",type:"cricket",sport:"Cricket",emoji:"🏏",desc:"4 bowling lanes · Bowling machine available",price:500,per:"hour",rating:4.7,reviews:156,capacity:"4 Nets",features:["Bowling Machine","Pitching Mat","Coaching"],available:true,color:"#0d1500"},
+  {id:9,name:"Fitness & Strength Gym",type:"gym",sport:"Gym",emoji:"💪",desc:"Olympic equipment · Personal trainer available",price:150,per:"session",rating:4.6,reviews:203,capacity:"30 Members",features:["AC","Trainer Available","Cardio Zone","Sauna"],available:true,color:"#100010"},
+  {id:10,name:"Squash Court",type:"court",sport:"Squash",emoji:"🎱",desc:"Glass-backed court · Professional standard",price:350,per:"hour",rating:4.7,reviews:48,capacity:"1v1",features:["AC","Glass Back","Ball Rental"],available:true,color:"#0a0015"},
+  {id:11,name:"Table Tennis Arena",type:"court",sport:"Table Tennis",emoji:"🏓",desc:"6 tables · Stiga tournament equipment",price:200,per:"hour",rating:4.5,reviews:77,capacity:"6 Tables",features:["AC","Equipment Rental","Coaching"],available:false,color:"#150010"},
+  {id:12,name:"Hockey Turf",type:"turf",sport:"Hockey",emoji:"🏑",desc:"AstroTurf · Water-based pitch · Full size",price:1000,per:"hour",rating:4.8,reviews:62,capacity:"11v11",features:["Floodlights","Changing Room","Water Based"],available:true,color:"#001500"},
+];
+
+const addons = [
+  {id:"a1",name:"Equipment Kit",emoji:"🎽",price:150,desc:"Jerseys + Bibs"},
+  {id:"a2",name:"Ball Rental",emoji:"⚽",price:50,desc:"Sport-specific ball"},
+  {id:"a3",name:"Referee",emoji:"🟨",price:300,desc:"Certified official"},
+  {id:"a4",name:"Photographer",emoji:"📸",price:500,desc:"1-hour shoot"},
+  {id:"a5",name:"Energy Drinks",emoji:"🥤",price:80,desc:"Pack of 6"},
+  {id:"a6",name:"First Aid Kit",emoji:"🩺",price:100,desc:"On-site medic"},
+];
+
+const programs = [
+  {sport:"Football",name:"Junior Football Training",emoji:"⚽",level:"Beginner",age:"6–14 yrs",days:"Mon, Wed, Fri",time:"4:00 PM – 5:30 PM",coach:"Rajan Kumar",coachInit:"R",slots:12,filled:8,price:2500,period:"month"},
+  {sport:"Badminton",name:"Badminton Mastery Program",emoji:"🏸",level:"Intermediate",age:"All Ages",days:"Tue, Thu, Sat",time:"6:00 AM – 7:30 AM",coach:"Priya Menon",coachInit:"P",slots:10,filled:7,price:2000,period:"month"},
+  {sport:"Swimming",name:"Learn to Swim Batch",emoji:"🏊",level:"Beginner",age:"5+ yrs",days:"Mon–Sat",time:"7:00 AM – 8:00 AM",coach:"Arun Selvan",coachInit:"A",slots:8,filled:3,price:1800,period:"month"},
+  {sport:"Cricket",name:"Cricket Batting Clinic",emoji:"🏏",level:"Advanced",age:"12–22 yrs",days:"Sat, Sun",time:"5:00 AM – 7:00 AM",coach:"Vijay Prasad",coachInit:"V",slots:6,filled:4,price:3000,period:"month"},
+  {sport:"Tennis",name:"Tennis Foundation Course",emoji:"🎾",level:"Beginner",age:"8+ yrs",days:"Mon, Wed, Fri",time:"5:00 PM – 6:30 PM",coach:"Sunita Das",coachInit:"S",slots:8,filled:6,price:3500,period:"month"},
+  {sport:"Basketball",name:"Basketball Skills Camp",emoji:"🏀",level:"Intermediate",age:"13–25 yrs",days:"Tue, Thu",time:"6:30 PM – 8:00 PM",coach:"Marcus John",coachInit:"M",slots:15,filled:9,price:2200,period:"month"},
+];
+
+// ══════════ STATE ══════════
+let currentFacility = null;
+let selectedDate = null;
+let selectedSlot = null;
+let selectedDuration = 1;
+let selectedAddons = new Set();
+let myBookings = [];
+let facilityFilter = 'all';
+
+// ══════════ NAV ══════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const tabs = {'home':0,'facilities':1,'academy':2,'myBookings':3};
+  const navTabs = document.querySelectorAll('.nav-tab');
+  if(tabs[page] !== undefined) navTabs[tabs[page]].classList.add('active');
+  window.scrollTo(0,0);
+  if(page === 'facilities') renderFacilities();
+  if(page === 'myBookings') renderBookings();
+  if(page === 'academy') renderAcademy();
+}
+
+function quickFilter(type) {
+  showPage('facilities');
+  setTimeout(() => filterFacilities(type, document.querySelector(`.filter-btn[onclick*="${type}"]`) || document.querySelector('.filter-btn.active')), 100);
+}
+
+// ══════════ FACILITIES ══════════
+function renderFacilities(filter) {
+  filter = filter || facilityFilter;
+  const grid = document.getElementById('facilitiesGrid');
+  const list = filter === 'all' ? facilities : facilities.filter(f => f.type === filter || f.sport.toLowerCase() === filter);
+  grid.innerHTML = list.map(f => `
+    <div class="facility-card fade-in" onclick="openBooking(${f.id})">
+      <div class="fc-thumb" style="background:linear-gradient(135deg,${f.color},${f.color}dd);">
+        <span style="position:relative;z-index:1;font-size:70px;">${f.emoji}</span>
+        <div class="fc-sport-tag tag-${f.type}">${f.sport}</div>
+        <div class="fc-avail-dot">
+          <div class="dot ${f.available ? 'green' : 'red'}"></div>
+          <span style="color:${f.available ? 'var(--green)' : 'var(--red)'};font-size:11px;font-weight:600;">${f.available ? 'Available' : 'Busy'}</span>
+        </div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-name">${f.name}</div>
+        <div class="fc-meta">📍 ${f.desc}</div>
+        <div class="fc-features">${f.features.slice(0,3).map(ft => `<span class="fc-feat">${ft}</span>`).join('')}</div>
+        <div class="fc-footer">
+          <div>
+            <div class="fc-price">₹${f.price.toLocaleString()} <span>/${f.per}</span></div>
+            <div class="fc-rating">★ ${f.rating} <span style="color:var(--text-muted)">(${f.reviews})</span></div>
+          </div>
+          <button class="fc-book-btn" onclick="event.stopPropagation();openBooking(${f.id})">${f.available ? 'Book Now' : 'Join Waitlist'}</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterFacilities(type, btn) {
+  facilityFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderFacilities(type);
+}
+
+// ══════════ BOOKING ══════════
+function openBooking(id) {
+  currentFacility = facilities.find(f => f.id === id);
+  selectedDate = null; selectedSlot = null; selectedDuration = 1; selectedAddons = new Set();
+  showPage('booking');
+  renderBookingPage();
+}
+
+function renderBookingPage() {
+  const f = currentFacility;
+  // Facility info
+  document.getElementById('bkFacilityInfo').innerHTML = `
+    <div class="bfi-thumb">${f.emoji}</div>
+    <div>
+      <div class="bfi-name">${f.name}</div>
+      <div class="bfi-meta">📍 SportZone, Coimbatore · ${f.capacity} · ${f.sport}</div>
+    </div>
+    <div class="bfi-price">
+      <div class="bfi-price-num">₹${f.price}</div>
+      <div class="bfi-price-lbl">per ${f.per}</div>
+    </div>
+  `;
+
+  // Dates (next 7 days)
+  const dateRow = document.getElementById('datePicker');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const today = new Date();
+  dateRow.innerHTML = Array.from({length:7}, (_,i) => {
+    const d = new Date(today); d.setDate(today.getDate()+i);
+    const label = i===0 ? 'Today' : i===1 ? 'Tmrw' : days[d.getDay()];
+    return `<div class="date-btn ${i===0?'selected':''}" onclick="selectDate(this,'${d.toDateString()}','${label} ${d.getDate()} ${months[d.getMonth()]}')">
+      <div class="date-day">${label}</div>
+      <div class="date-num">${d.getDate()}</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${months[d.getMonth()]}</div>
+    </div>`;
+  }).join('');
+  selectedDate = {raw: today.toDateString(), label: `Today ${today.getDate()} ${months[today.getMonth()]}`};
+
+  // Slots
+  renderSlots();
+
+  // Add-ons
+  document.getElementById('addonsGrid').innerHTML = addons.map(a => `
+    <div class="addon-card" id="addon-${a.id}" onclick="toggleAddon('${a.id}',${a.price})">
+      <div class="addon-icon">${a.emoji}</div>
+      <div>
+        <div class="addon-name">${a.name}</div>
+        <div class="addon-price">+₹${a.price}</div>
+      </div>
+      <div class="addon-check" id="check-${a.id}"></div>
+    </div>
+  `).join('');
+
+  updateSummary();
+}
+
+function renderSlots() {
+  const times = ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'];
+  const booked = [2,5,8,13]; // indices of booked slots (random)
+  document.getElementById('slotsGrid').innerHTML = times.map((t,i) => {
+    const isBooked = booked.includes(i);
+    const [h] = t.split(':'); const hour = parseInt(h);
+    const ampm = hour < 12 ? 'AM' : 'PM'; const h12 = hour > 12 ? hour-12 : hour;
+    return `<div class="slot-btn ${isBooked?'booked':'available'}" onclick="${isBooked ? '' : `selectSlot(this,'${h12}:00 ${ampm}')`}">
+      <div class="slot-time">${h12}:00 ${ampm}</div>
+      <div class="slot-status">${isBooked ? '✗ Booked' : '✓ Open'}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectDate(el, raw, label) {
+  document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDate = {raw, label};
+  selectedSlot = null;
+  document.querySelectorAll('.slot-btn').forEach(s => s.classList.remove('selected'));
+  renderSlots();
+  updateSummary();
+}
+
+function selectSlot(el, time) {
+  document.querySelectorAll('.slot-btn').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSlot = time;
+  updateSummary();
+}
+
+function selectDuration(el) {
+  document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDuration = parseFloat(el.dataset.dur);
+  updateSummary();
+}
+
+function toggleAddon(id, price) {
+  const card = document.getElementById('addon-' + id);
+  const check = document.getElementById('check-' + id);
+  if(selectedAddons.has(id)) {
+    selectedAddons.delete(id);
+    card.classList.remove('selected');
+    check.innerHTML = '';
+  } else {
+    selectedAddons.add(id);
+    card.classList.add('selected');
+    check.innerHTML = '✓';
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const f = currentFacility;
+  const base = f ? f.price * selectedDuration : 0;
+  let addonTotal = 0;
+  selectedAddons.forEach(id => { const a = addons.find(x=>x.id===id); if(a) addonTotal+=a.price; });
+  const gst = Math.round((base+addonTotal)*0.18);
+  const total = base + addonTotal + gst;
+
+  document.getElementById('sum-facility').textContent = f ? f.name.split(' ').slice(0,3).join(' ') : '—';
+  document.getElementById('sum-date').textContent = selectedDate ? selectedDate.label : '—';
+  document.getElementById('sum-time').textContent = selectedSlot || '—';
+  document.getElementById('sum-duration').textContent = selectedDuration + (selectedDuration===1?' hour':' hours');
+  document.getElementById('sum-addons').textContent = selectedAddons.size > 0 ? selectedAddons.size + ' selected' : 'None';
+  document.getElementById('sum-base').textContent = '₹' + base.toLocaleString();
+  document.getElementById('sum-addon-price').textContent = '₹' + addonTotal.toLocaleString();
+  document.getElementById('sum-gst').textContent = '₹' + gst.toLocaleString();
+  document.getElementById('sum-total').textContent = '₹' + total.toLocaleString();
+
+  const ready = selectedDate && selectedSlot && document.getElementById('inp-name')?.value;
+  document.getElementById('confirmBtn').disabled = !selectedSlot;
+}
+
+function confirmBooking() {
+  const name = document.getElementById('inp-name').value;
+  const phone = document.getElementById('inp-phone').value;
+  if(!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+  if(!selectedSlot) { alert('Please select a time slot.'); return; }
+
+  const f = currentFacility;
+  const base = f.price * selectedDuration;
+  let addonTotal = 0;
+  selectedAddons.forEach(id => { const a = addons.find(x=>x.id===id); if(a) addonTotal+=a.price; });
+  const gst = Math.round((base+addonTotal)*0.18);
+  const total = base + addonTotal + gst;
+  const ref = 'SZ-' + Date.now().toString().slice(-6);
+
+  myBookings.unshift({
+    id: ref, facility: f.name, sport: f.sport, emoji: f.emoji,
+    date: selectedDate.label, time: selectedSlot, duration: selectedDuration,
+    name, phone, total, status: 'confirmed', addons: selectedAddons.size
+  });
+
+  document.getElementById('bookingRef').textContent = ref;
+  document.getElementById('bookingCount').textContent = myBookings.length;
+  document.getElementById('successModal').classList.add('active');
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('active');
+  showPage('myBookings');
+}
+
+// ══════════ MY BOOKINGS ══════════
+function renderBookings(filter) {
+  filter = filter || 'all';
+  const list = filter === 'all' ? myBookings : myBookings.filter(b => b.status === filter);
+  const el = document.getElementById('bookingsList');
+
+  if(list.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:80px 20px;color:var(--text-muted);">
+      <div style="font-size:64px;margin-bottom:20px;">🏟️</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text-dim);letter-spacing:1px;margin-bottom:10px;">NO BOOKINGS YET</div>
+      <div style="font-size:14px;margin-bottom:24px;">Book your first slot and get playing!</div>
+      <button class="btn-green" onclick="showPage('facilities')">Browse Facilities</button>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(b => `
+    <div class="booking-item fade-in">
+      <div class="bi-sport-icon">${b.emoji}</div>
+      <div class="bi-body">
+        <div class="bi-name">${b.facility}</div>
+        <div class="bi-meta">
+          <span>📅 ${b.date}</span>
+          <span>🕐 ${b.time}</span>
+          <span>⏱ ${b.duration}h</span>
+          <span>👤 ${b.name}</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:6px;font-family:monospace;letter-spacing:1px;">${b.id}</div>
+      </div>
+      <div class="bi-status ${b.status}">${b.status}</div>
+      <div class="bi-price">₹${b.total.toLocaleString()}</div>
+      <div class="bi-actions">
+        <button class="bi-btn view" onclick="alert('Booking ${b.id}\\n${b.facility}\\n${b.date} at ${b.time}')">Details</button>
+        ${b.status !== 'cancelled' ? `<button class="bi-btn cancel" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function cancelBooking(id) {
+  if(!confirm('Cancel this booking?')) return;
+  const b = myBookings.find(x => x.id === id);
+  if(b) b.status = 'cancelled';
+  renderBookings();
+}
+
+function filterBookings(filter, btn) {
+  document.querySelectorAll('.b-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderBookings(filter);
+}
+
+// ══════════ ACADEMY ══════════
+function renderAcademy() {
+  const colors = {'Football':'#001a08','Badminton':'#001520','Swimming':'#001825','Cricket':'#0d1500','Tennis':'#1a1000','Basketball':'#1a0800'};
+  document.getElementById('programsGrid').innerHTML = programs.map(p => `
+    <div class="program-card fade-in">
+      <div class="prog-header">
+        <div class="prog-icon" style="background:${colors[p.sport]||'var(--bg4)'};">${p.emoji}</div>
+        <div>
+          <div class="prog-name">${p.name}</div>
+          <div class="prog-sport">${p.sport} · ${p.level} · ${p.age}</div>
+        </div>
+      </div>
+      <div class="prog-body">
+        <div class="prog-schedule">
+          <div class="prog-sch-item"><div class="prog-sch-label">Days</div><div class="prog-sch-val">${p.days}</div></div>
+          <div class="prog-sch-item"><div class="prog-sch-label">Time</div><div class="prog-sch-val">${p.time}</div></div>
+        </div>
+        <div class="prog-coach">
+          <div class="prog-coach-avatar">${p.coachInit}</div>
+          <div>
+            <div class="prog-coach-name">${p.coach}</div>
+            <div class="prog-coach-role">Head Coach · ${p.sport}</div>
+          </div>
+        </div>
+        <div class="prog-footer">
+          <div>
+            <div class="prog-price">₹${p.price.toLocaleString()} <span>/${p.period}</span></div>
+            <div class="prog-slots"><b>${p.slots - p.filled}</b> seats left of ${p.slots}</div>
+          </div>
+          <button class="fc-book-btn" onclick="enrollProgram('${p.name}')">Enroll Now</button>
+        </div>
+        <div style="margin-top:12px;background:var(--bg4);border-radius:4px;height:6px;overflow:hidden;">
+          <div style="height:100%;width:${(p.filled/p.slots*100)}%;background:var(--green);border-radius:4px;transition:width 0.5s;"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${p.filled}/${p.slots} enrolled</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function enrollProgram(name) {
+  myBookings.unshift({
+    id: 'AC-' + Date.now().toString().slice(-6),
+    facility: name, sport: 'Academy', emoji: '🎓',
+    date: 'From 1 July 2025', time: 'As per schedule', duration: 1,
+    name: 'You', phone: '', total: 2500, status: 'confirmed', addons: 0
+  });
+  document.getElementById('bookingCount').textContent = myBookings.length;
+  document.getElementById('bookingRef').textContent = myBookings[0].id;
+  document.getElementById('successModal').classList.add('active');
+}
+
+// ══════════ INIT ══════════
+renderFacilities();
+renderAcademy();
+
+// Live input update for summary
+['inp-name','inp-phone'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', updateSummary);
+});
+</script>
+</body>
+</html>
